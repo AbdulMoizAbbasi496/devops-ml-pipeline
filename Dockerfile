@@ -9,6 +9,6 @@ COPY app.py .
 COPY model.pkl .
 COPY metrics.json .
 
-EXPOSE 8000
+EXPOSE 8090
 
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8090"]
