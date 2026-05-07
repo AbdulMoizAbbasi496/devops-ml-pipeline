@@ -4,7 +4,7 @@ pipeline {
     environment {
         GITHUB_REPO = "https://github.com/AbdulMoizAbbasi496/devops-ml-pipeline.git"
         APP_IMAGE   = "ml-fastapi-app"
-        APP_PORT    = "8090"
+        APP_PORT    = "8000"
     }
 
     stages {
@@ -46,7 +46,7 @@ pipeline {
                     docker rm ${APP_IMAGE} 2>/dev/null || true
                     docker run -d \
                         --name ${APP_IMAGE} \
-                        -p ${APP_PORT}:8090 \
+                        -p ${APP_PORT}:8000 \
                         ${APP_IMAGE}:latest
                 '''
             }
@@ -57,7 +57,7 @@ pipeline {
                 echo 'Waiting for API to start...'
                 sh '''
                     sleep 5
-                    curl -f http://localhost:8090/metrics
+                    curl -f http://44.212.91.126:8000/metrics
                 '''
             }
         }
@@ -65,7 +65,7 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed! API live at http://44.212.91.126:8090/metrics'
+            echo 'Pipeline completed! API live at http://44.212.91.126:8000/metrics'
         }
         failure {
             echo 'Pipeline failed. Check logs above.'
